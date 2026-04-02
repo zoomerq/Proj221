@@ -1,0 +1,21 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+Подтверждение бронирования
+{% endblock %}
+
+{% block content %}
+<div class="container <--min-vh-100-->" >
+    <h1>Спасибо за бронирование!</h1>
+    <p>Ваш запрос на бронирование успешно отправлен.</p>
+    <p><strong>Имя:</strong> {{ form.cleaned_data.name }}</p>
+    <p><strong>Телефон:</strong> {{ form.cleaned_data.phone }}</p>
+    <p><strong>Email:</strong> {{ form.cleaned_data.email }}</p>
+    <p><strong>Дата:</strong> {{ form.cleaned_data.date }}</p>
+    <p><strong>Время:</strong> {{ form.cleaned_data.time }}</p>
+    <p><strong>Количество гостей:</strong> {{ form.cleaned_data.guests }}</p>
+    {% if form.cleaned_data.special_requests %}
+        <p><strong>Особые пожелания:</strong> {{ form.cleaned_data.special_requests }}</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,260 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+Главная страница
+{% endblock %}
+
+{% block content %}
+
+<!-- Слайдер (carousel) -->
+<div id="myCarousel" class="carousel slide mb-6 position-relative" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-label="Slide 1" aria-current="true"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <!-- Первый слайд -->
+    <div class="carousel-item active">
+      <img src="/media/images/slider4.jpg" class="d-block w-100" height="800" alt="First Slide">
+      <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+        <div class="bg-dark bg-opacity-50 rounded-4 p-5 shadow-lg">
+          <h1 class="text-white fw-bold">Добро пожаловать в SavorDine</h1>
+          <p class="text-white">Бронируйте столик и наслаждайтесь изысканными блюдами!</p>
+          <a href="{% url 'booking' %}" class="btn btn-light btn-lg">Забронировать столик</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Второй слайд -->
+<div class="carousel-item">
+  <img src="/media/images/slider8.jpg" class="d-block w-100" height="800" alt="Second Slide">
+  <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+    <div class="bg-dark bg-opacity-50 rounded-4 p-5 shadow-lg">
+      <h1 class="text-white fw-bold">Роскошные блюда от нашего шефа</h1>
+      <p class="text-white">Погрузитесь в атмосферу гастрономического искусства!</p>
+      <a href="#chef" class="btn btn-light btn-lg">Узнать больше</a>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Третий слайд -->
+    <div class="carousel-item">
+      <img src="/media/images/slider7.jpg" class="d-block w-100" height="800" alt="Third Slide">
+      <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+        <div class="bg-dark bg-opacity-50 rounded-4 p-5 shadow-lg">
+          <h1 class="text-white fw-bold">Уютная атмосфера</h1>
+          <p class="text-white">Прекрасное место для отдыха и встреч с друзьями.</p>
+          <a href="{% url 'menu' %}" class="btn btn-light btn-lg">Посмотреть меню</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+<!-- Описание -->
+<div class="container">
+    <section id="about-us" class="container py-5">
+        <h1 class="display-5 fw-bold text-warning text-center">О нас</h1>
+        <hr class="w-25 mx-auto border-2 border-dark">
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <img src="/media/images/about1.jpg" class="img-fluid rounded float-start me-4 mb-3" alt="About Us" style="max-width: 100%; height: auto;">
+            </div>
+            <p class="col-md-6 fs-5 text-start custom-text-size">
+                В 2007 году ресторан SavorDine впервые распахнул свои двери для всех, кто ценит гармонию вкуса и красоту изысканных блюд. Слова Savor и Dine переводятся с итальянского языка как «смаковать» и «обедать», что в сочетании уже интригует своей загадочностью и открытостью одновременно.
+
+                Эксклюзивная французская кухня, оригинальный интерьер и неповторимый стиль нашего ресторана призваны дарить посетителям такие же незабываемые впечатления, какие дарит завораживающий "галлус".
+            </p>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6 order-md-2">
+                <img src="/media/images/about2.jpg" class="img-fluid rounded float-end ms-4 mb-3" alt="About Us" style="max-width: 100%; height: auto;">
+            </div>
+            <p class="col-md-6 order-md-1 fs-5 text-start custom-text-size">
+                Все эти годы для вас готовили профессионалы кулинарного искусства, которые оттачивали свое мастерство как в родной Франции, так и в разных уголках Европы. В свой первый юбилей мы решили удивить вас авторским подходом к приготовлению классических блюд и необычными идеями нашего шеф-повара, которые нашли отражение в новом меню. Не каждый французский ресторан в Минске готов предложить вам необыкновенную ароматную паэлью с морепродуктами или лосось "в обертке"!
+            </p>
+        </div>
+    </section>
+</div>
+
+
+
+
+<!-- Меню -->
+<section class="text-center py-5 bg-light">
+  <h1 class="display-5 fw-bold text-warning">Меню</h1>
+  <hr class="w-25 mx-auto border-2 border-dark">
+  <p class="fs-5 mb-4">
+    Утончённый выбор блюда зависит от погоды, места и атмосферы, но последствия вкусного блюда - хорошее настроение.
+  </p>
+  <a href="{% url 'menu' %}" class="btn btn-outline-warning rounded-pill px-4 py-2">Посмотреть меню</a>
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-md-4 mb-3">
+        <img src="/media/images/primermenu4.jpg" class="img-fluid rounded w-100" alt="Dish 1">
+      </div>
+      <div class="col-md-4 mb-3">
+        <img src="/media/images/primermenu2.jpg" class="img-fluid rounded w-100" alt="Dish 2">
+      </div>
+      <div class="col-md-4 mb-3">
+        <img src="/media/images/primermenu5.jpg" class="img-fluid rounded w-100" alt="Dish 3">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Шеф-повар -->
+<section id="chef" class="py-5 text-center">
+  <h1 class="display-5 fw-bold text-warning mb-4">ШЕФ-ПОВАР ПАБЛО ЭЛЬ ДИАБЛО</h1>
+  <hr class="w-25 mx-auto border-2 border-dark mb-4">
+
+  <div class="container mt-4 d-md-flex align-items-start justify-content-center">
+    <!-- Оформление изображения шефа -->
+    <div class="chef-img mb-3 mb-md-0">
+      <img src="/media/images/chef.jpg" class="img-fluid rounded-circle shadow-lg" alt="Chef">
+    </div>
+
+    <!-- Описание шефа -->
+    <div class="chef-description ms-md-4 text-start">
+      <table class="table table-bordered table-striped mb-4">
+        <tbody>
+          <tr>
+            <td><strong>ФИО:</strong></td>
+            <td>Нейрико Пабло Омарович</td>
+          </tr>
+          <tr>
+            <td><strong>Основная кухня:</strong></td>
+            <td>Французская</td>
+          </tr>
+          <tr>
+            <td><strong>Стаж:</strong></td>
+            <td>17 лет</td>
+          </tr>
+          <tr>
+            <td><strong>Национальность:</strong></td>
+            <td>Мексиканец</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fs-5">
+        Посетив хотя бы раз ресторан французской кухни SavorDine, вы захотите вернуться сюда вновь. И виновником тому будет Пабло Эль Диабло - шеф-повар, который умеет делать людей счастливыми.
+      </p>
+      <p class="fs-5">
+        Пабло Эль Диабло всегда стремится к совершенству. Несмотря на то, что после школы получил образование по специальности «плотник» и даже успел им поработать, он продолжал искать себя. Вскоре поступил в Минский государственный профессионально-технический колледж кулинарии, по окончании которого стал активно практиковаться.
+
+        За плечами Пабло – Французская академия кулинарии, опыт работы во многих барах, кафе, ресторанах. Был в Париже, Праге, Милане и Бергамо. Работал с белорусской, болгарской, испанской, немецкой и другими европейскими кухнями. Хорошие учителя, неповторимый колорит каждого заведения, знакомство с различными методами и технологиями приготовления блюд – все это позволяло молодому человеку видеть, сравнивать, изучать, экспериментировать и развиваться.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- Галерея -->
+<section id="gallery" class="container py-5">
+  <h2 class="text-center mb-4" style="color: goldenrod;">Галерея</h2>
+  <div class="row g-2">
+      <div class="col-md-4">
+          <div class="ratio ratio-1x1">
+              <img src="/media/images/photo13.jpg" class="img-fluid rounded" alt="Photo 13">
+          </div>
+      </div>
+      <div class="col-md-4">
+          <div class="ratio ratio-1x1">
+              <img src="/media/images/photo12.jpg" class="img-fluid rounded" alt="Photo 12">
+          </div>
+      </div>
+      <div class="col-md-4">
+          <div class="ratio ratio-1x1">
+              <img src="/media/images/photo15.jpg" class="img-fluid rounded" alt="Photo 15">
+          </div>
+      </div>
+      <div class="col-md-6">
+          <div class="ratio ratio-4x3">
+              <img src="/media/images/photo14.jpg" class="img-fluid rounded" alt="Photo 14">
+          </div>
+      </div>
+      <div class="col-md-6">
+          <div class="ratio ratio-4x3">
+              <img src="/media/images/photo11.jpg" class="img-fluid rounded" alt="Photo 11">
+          </div>
+      </div>
+  </div>
+</section>
+
+
+<!-- Обратная связь -->
+<section class="text-center py-5 bg-light">
+  <h1 class="display-5 fw-bold text-warning">Обратная связь</h1>
+  <hr class="w-25 mx-auto border-2 border-dark">
+  <form class="container mt-4" method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+        <input type="text" name="name" class="form-control" placeholder="ФИО" required>
+    </div>
+    <div class="mb-3">
+        <input type="tel" name="phone" class="form-control" placeholder="Телефон"
+               pattern="\d{10,15}" title="Введите номер телефона (от 10 до 15 цифр)." required>
+    </div>
+    <div class="mb-3">
+        <input type="email" name="email" class="form-control" placeholder="E-mail" required>
+    </div>
+    <div class="mb-3">
+        <textarea name="review_text" class="form-control" rows="4" placeholder="Ваш отзыв" required></textarea>
+    </div>
+    <div class="d-flex justify-content-around mb-3">
+        <div>
+            <label class="form-label">Кухня:</label>
+            <div class="stars d-flex justify-content-center" data-rating="0" id="kitchen_stars">
+                <span class="star" data-value="1" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="2" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="3" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="4" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="5" style="font-size: 2rem; color: gray;">★</span>
+            </div>
+            <input type="hidden" name="kitchen_rating" id="kitchen_rating" value="0">
+        </div>
+        <div>
+            <label class="form-label">Комфорт:</label>
+            <div class="stars d-flex justify-content-center" data-rating="0" id="comfort_stars">
+                <span class="star" data-value="1" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="2" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="3" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="4" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="5" style="font-size: 2rem; color: gray;">★</span>
+            </div>
+            <input type="hidden" name="comfort_rating" id="comfort_rating" value="0">
+        </div>
+        <div>
+            <label class="form-label">Обслуживание:</label>
+            <div class="stars d-flex justify-content-center" data-rating="0" id="service_stars">
+                <span class="star" data-value="1" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="2" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="3" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="4" style="font-size: 2rem; color: gray;">★</span>
+                <span class="star" data-value="5" style="font-size: 2rem; color: gray;">★</span>
+            </div>
+            <input type="hidden" name="service_rating" id="service_rating" value="0">
+        </div>
+    </div>
+    <button type="submit" class="btn btn-warning rounded-pill px-4 py-2">Отправить отзыв</button>
+  </form>
+</section>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+Меню
+{% endblock %}
+
+{% block content %}
+<section class="text-center py-5 bg-light">
+  <h1 class="display-5 fw-bold text-warning" style="font-family: 'Great Vibes', cursive;">Наше Меню</h1>
+  <hr class="w-25 mx-auto border-2 border-dark">
+  <p class="fs-5 mb-4">
+    Мы предлагаем широкий выбор блюд, которые порадуют ваши вкусовые рецепторы.
+  </p>
+</section>
+
+<!-- Категории меню -->
+<div class="container my-5">
+  <div class="d-flex justify-content-center mb-4">
+    {% for category in categories %}
+    <a href="?category={{ category.name }}"
+       class="btn {% if category.name == selected_category %}btn-warning{% else %}btn-outline-warning{% endif %} mx-2">
+      {{ category.name }}
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Блюда -->
+  <div class="row">
+    {% for item in menu_items %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="{{ item.photo.url }}" class="card-img-top" width="500" height="300" alt="{{ item.name }}">
+        <div class="card-body">
+          <h5 class="card-title text-warning">{{ item.name }}</h5>
+          <p class="card-text">{{ item.description }}</p>
+          <p class="text-muted">Цена: {{ item.price }} BYN</p>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-center">Нет блюд в данной категории.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Кнопка для возврата на главную -->
+<div class="text-center my-5">
+  <a href="{% url 'home' %}" class="btn btn-warning rounded-pill px-4 py-2">Вернуться на главную</a>
+</div>
+{% endblock %}

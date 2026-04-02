@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <style>
+
+  /* Оформление секции */
+  #chef {
+    background-color: #f8f9fa;
+    padding: 50px 0;
+    border-radius: 15px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+  }
+
+  /* Изображение шефа */
+  .chef-img {
+    float: left; /* Элемент будет располагаться слева от текста */
+    margin-right: 20px; /* Отступ справа, чтобы текст не прилегал к картинке */
+    max-width: 450px; /* Увеличиваем максимальную ширину изображения */
+    height: auto;
+    border-radius: 50%; /* Округляем углы изображения */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3); /* Добавляем тень для эффекта */
+  }
+
+  /* Описание с таблицей */
+  table {
+    font-family: 'Lora', serif;
+    background-color: #fff;
+    border-radius: 10px;
+  }
+
+  table td {
+    padding: 15px;
+    font-size: 1.1rem;
+    vertical-align: middle;
+  }
+
+  table td strong {
+    color: #f4a261;
+  }
+
+  /* Стиль текста */
+  .fs-5 {
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+
+  /* Сжимаем текст с правой стороны */
+  .chef-description {
+    max-width: 65%; /* Ограничиваем ширину текста для более плотного размещения */
+    text-align: justify; /* Выравнивание текста по ширине */
+  }
+  /* Для страницы thank_you */
+section.text-center {
+    background-color: #f8f9fa;
+    padding: 50px 20px;
+}
+
+section.text-center h1 {
+    color: #28a745;
+}
+
+section.text-center p {
+    font-size: 1.25rem;
+}
+
+/* Для ошибок в форме */
+input.is-invalid {
+    border-color: #dc3545;
+}
+
+input.is-invalid + .invalid-feedback {
+    display: block;
+    color: #dc3545;
+    font-size: 0.875rem;
+}
+
+</style>
+
+
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %}{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Lora&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/media/css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</head>
+<body>
+<!-- Навигация -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container">
+        <!-- Логотип -->
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+            <img src="/media/images/logo.png" alt="Restaurant Logo" height="80" class="me-2">
+            <span>Restaurant</span>
+        </a>
+        <!-- Кнопка для мобильной версии -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="{% url 'home' %}"><i class="bi bi-house"></i> Home </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'menu' %}"><i class="bi bi-star-fill"></i> Menu </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'booking' %}"><i class="bi bi-bookmark-plus"></i> Booking </a>
+                </li>
+                <!-- Навигация -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}#about-us"><i class="bi bi-emoji-sunglasses"></i> About </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Основной контент -->
+{% block content %}{% endblock %}
+
+<!-- Футер -->
+<footer class="py-5 bg-dark text-white">
+  <div class="container ">
+    <div class="row text-center text-md-start align-items-center">
+      <!-- Логотип -->
+      <div class="col-md-4 mb-4 mb-md-0">
+        <a href="{% url 'home' %}">
+          <img src="/media/images/logo.png" alt="Logo" class="img-fluid" style="max-width: 150px;">
+        </a>
+      </div>
+
+      <!-- Информация о ресторане -->
+      <div class="col-md-4 mb-4 mb-md-0">
+        <h5 class="text-uppercase fw-bold">Контакты</h5>
+        <p class="mb-1">г. Минск, пр-т Пушкина, 25а</p>
+        <p class="mb-1">Время работы: Пн. - Вс.: 00:00 - 24:00</p>
+        <p class="mb-1">Email: <a href="mailto:theview@nrg.by" class="text-decoration-none text-warning">oleg.vait375@mail.ru</a></p>
+        <p>Телефон: <a href="tel:+375447028888" class="text-decoration-none text-warning">+375 29 915-34-66</a></p>
+      </div>
+
+      <!-- Навигация и кнопка -->
+      <!-- Навигация и кнопка -->
+<div class="col-md-4">
+    <h5 class="text-uppercase fw-bold">Меню</h5>
+    <ul class="list-unstyled">
+        <li><a href="{% url 'menu' %}" class="text-decoration-none text-warning">Меню</a></li>
+        <li><a href="{% url 'home' %}#about-us" class="text-decoration-none text-warning">О нас</a></li>
+        <li><a href="{% url 'home' %}#gallery" class="text-decoration-none text-warning">Галерея</a></li>
+    </ul>
+    <a href="{% url 'booking' %}" class="btn btn-warning rounded-pill mt-3">Забронировать столик</a>
+</div>
+  </div>
+      </div>
+    </footer>
+
+
+<script>
+    document.querySelectorAll('.stars').forEach(group => {
+        const stars = group.querySelectorAll('.star');
+        const ratingInput = document.getElementById(group.id.replace('stars', 'rating'));
+
+        stars.forEach((star, index) => {
+            star.addEventListener('mouseover', () => {
+                stars.forEach((s, i) => {
+                    s.style.color = i <= index ? 'gold' : 'gray';
+                });
+            });
+
+            star.addEventListener('click', () => {
+                const rating = index + 1;
+                group.setAttribute('data-rating', rating);
+                ratingInput.value = rating; // Обновляем скрытое поле
+                stars.forEach((s, i) => {
+                    s.style.color = i < rating ? 'gold' : 'gray';
+                });
+            });
+
+            group.addEventListener('mouseleave', () => {
+                const rating = group.getAttribute('data-rating');
+                stars.forEach((s, i) => {
+                    s.style.color = i < rating ? 'gold' : 'gray';
+                });
+            });
+        });
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+        const phoneInput = document.querySelector('input[name="phone"]');
+        phoneInput.addEventListener('input', function () {
+            const isValid = /^\d{0,15}$/.test(this.value);
+            if (!isValid) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
